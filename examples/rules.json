@@ -1,7 +1,0 @@
-{
-  "approve": {},
-  "refund": {"requires":["approve"], "once":true},
-  "pay": {},
-  "book": {"requires":["pay"], "once":true},
-  "lookup": {"limit":2}
-}

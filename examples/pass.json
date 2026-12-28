@@ -1,5 +1,0 @@
-[
-  {"action":"pay","ref":"A","ok":true},
-  {"action":"book","ref":"A","ok":false},
-  {"action":"book","ref":"A","ok":true}
-]
