@@ -42,6 +42,26 @@ Expect 11 matches and one failure. Inspect booking-control in changed.html. Use 
 
 ## Share a pilot result
 
+[Give first-run feedback](https://github.com/Abhijitsahoo934/turnsentry/issues/new?template=first_run.yml) even if installation stopped early. Tell us the first thing that surprised you. Reports are public, so leave out real data and private paths.
+
+**Try a case of your own.** Pick one action that should succeed only once, such as issuing a store credit. Use a made-up reference. Predict the outcome of a failed attempt followed by a success, then try two successes for the same reference.
+
+```python
+from turnsentry import evaluate
+
+rules = {"issue_credit": {"once": True}}
+def attempt(ok):
+    return {"action": "issue_credit", "ref": "example-1", "ok": ok}
+
+assert evaluate([attempt(False), attempt(True)], rules) == []
+assert evaluate([attempt(True), attempt(True)], rules) == [
+    {"row": 2, "action": "issue_credit", "code": "duplicate_success"}
+]
+print("Both credit checks passed")
+```
+
+### Report a rule problem
+
 [Open an issue](https://github.com/Abhijitsahoo934/turnsentry/issues/new/choose) with your Python version, operating system, expected result and actual result. If a rule missed a problem or flagged a valid retry, include a small synthetic example. Leave out customer data, credentials and raw production logs.
 
 ## Source examples

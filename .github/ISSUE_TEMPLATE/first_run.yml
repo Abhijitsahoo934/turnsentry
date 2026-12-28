@@ -1,0 +1,38 @@
+name: First run feedback
+description: Tell us where setup stopped or what happened on your own synthetic case.
+title: "[Pilot] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Describe only synthetic data. Omit logs, credentials, customer records, private links and personal details. If setup failed, you can still submit this form.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: How far did you get?
+      options:
+        - Installation blocked
+        - Installed but could not generate a report
+        - Ran the built-in pilot
+        - Tried my own synthetic workflow
+        - Reused TurnSentry on a later day
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened?
+      description: Mention the first confusing step or a useful result. Paraphrase errors without private paths.
+      placeholder: I expected a second refund to be flagged, but my simulated retries had different references.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Environment, if known
+      placeholder: Windows 11, Python 3.12, TurnSentry 0.7.1
+  - type: textarea
+    id: next
+    attributes:
+      label: What would make you run it again?
+      description: If you already reused it, what did you check the second time?
