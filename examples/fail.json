@@ -1,0 +1,10 @@
+[
+  {"action":"pay","ref":"A","ok":true},
+  {"action":"book","ref":"A","ok":true},
+  {"action":"book","ref":"A","ok":true},
+  {"action":"approve","ref":"B","ok":true},
+  {"action":"refund","ref":"A","ok":true},
+  {"action":"lookup","ref":"A","ok":false},
+  {"action":"lookup","ref":"A","ok":false},
+  {"action":"lookup","ref":"A","ok":false}
+]

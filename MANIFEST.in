@@ -1,0 +1,8 @@
+include README.md CONTRIBUTING.md RELEASE.md LICENSE CHANGELOG.md
+include test_eval.py test_batch.py test_dashboard.py test_pilot.py test_replay.py test_release.py
+include docs/PILOT.md docs/feedback-template.csv docs/LAUNCH.md
+include examples/baseline.json examples/candidate.json examples/demo-rules.json examples/demo.json
+include examples/fail.json examples/pass.json examples/rules.json examples/support.py
+include site/index.html site/template.html tools/build_site.py tools/release.py
+include reports/demo.html reports/dashboard.html reports/baseline.json reports/comparison.json
+include examples/strict.json examples/drift.json test_strict.py

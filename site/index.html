@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>TurnSentry · Offline agent testing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f4;color:#142e33;font:16px/1.55 system-ui,sans-serif}
+header,main,footer{width:90%;max-width:1190px;margin:auto}header,footer,.line,nav,.copy{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0;border-bottom:1px solid #d7dfda}header b{font-size:22px;letter-spacing:-1px}header b:before{content:'↳';display:inline-block;background:#153139;color:#aef2c4;border-radius:10px;padding:0 9px;margin-right:9px}
+a{color:inherit;text-underline-offset:4px}header a{font-size:14px;font-weight:650;text-decoration:none}
+main{padding:clamp(40px,7vw,96px) 0;display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;gap:5%}
+h1{font-size:clamp(42px,5.4vw,78px);letter-spacing:-.065em;line-height:1.03;margin:17px 0 22px;font-weight:720}
+h1 span{color:#04765d}p{color:#4b6264;max-width:46ch;font-size:18px}
+small,.tag,code,.status{font:13px/1.6 ui-monospace,monospace}.tag{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:#06725c;font-weight:700}
+button,select{cursor:pointer;border:0;font:inherit;color:inherit}button:focus-visible,select:focus-visible{outline:3px solid #40aaef;outline-offset:3px}
+.copy{margin:24px 0 10px;border:1px solid #d2ddd6;padding:8px 8px 8px 14px;background:white;border-radius:12px;max-width:465px;flex-wrap:wrap}
+.copy button{background:#13343a;color:white;border-radius:7px;padding:8px 14px;font-size:13px}
+#demo{background:#102d33;border-radius:24px;color:#eaf6f5;padding:clamp(18px,3vw,36px);box-shadow:0 22px 44px #1b33351a;min-width:0}
+select{background:#214148;padding:10px;border-radius:8px;font-weight:650;max-width:100%}
+.line{flex-wrap:wrap}nav{margin:24px 0;background:#0a2228;padding:5px;border-radius:10px;gap:4px}
+nav button{border-radius:7px;background:none;width:50%;font-size:14px;padding:10px 4px;color:#bcd3d4}
+nav button[aria-pressed=true]{background:#31535b;color:white;font-weight:650}
+ol{padding:0;min-height:172px;margin:0;list-style:none}li{padding:14px 0;display:flex;align-items:center;border-bottom:1px solid #335057;gap:12px}
+li small{color:#95b1b5}li code{flex:1;font-size:15px;overflow-wrap:anywhere}li span{font-size:13px;color:#a1e5cb}
+li.issue code,li.issue span{color:#ffbb92}
+aside{border-radius:12px;padding:16px 18px;margin-top:20px;background:#3c3330;color:#ffbc92;min-height:113px}
+aside.good{background:#143f38;color:#9aebc6}aside p{margin:5px 0 0;color:#f1f7f7;font-size:15px}
+details{margin-top:16px}summary{cursor:pointer;font-size:13px;color:#bdd5d5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+footer{border-top:1px solid #d7dfda;padding:22px 0;color:#53696a;flex-wrap:wrap;font-size:14px}
+#start{color:#516869;font-size:14px;max-width:48ch}
+@media(max-width:900px){main{display:block;max-width:610px}#demo{margin-top:32px}h1{font-size:clamp(42px,9vw,64px)}}
+@media(max-width:440px){.copy code{font-size:12px}li{gap:7px}li code{font-size:13px}header b{font-size:19px}small{font-size:11px}p{font-size:16px}}
+</style></head>
+<body><header><b>TurnSentry</b><a href="#demo">Explore cases ↓</a></header>
+<main><section><div class="tag">Offline agent testing · Python</div>
+<h1>Catch mistakes<br>in the actions<br><span>your agent takes.</span></h1>
+<p>Check recorded tool calls for duplicate bookings, missing approvals and broken handoffs. Run all 12 tests locally with Python 3.10+.</p>
+<div class="copy"><code id="cmd">python -m turnsentry pilot trial</code><button id="copy">Copy</button></div>
+<div id="start" role="status">Run in the extracted project folder. Open <b>trial/results.html</b> to review the results. Use a new folder name on each run.</div></section>
+<section id="demo" aria-label="Interactive test examples">
+<div class="line"><select aria-label="Workflow" id="scenario"></select><small>Synthetic trace</small></div>
+<nav aria-label="Trace type"><button id="bad">Violation</button><button id="good">Valid case</button></nav>
+<ol></ol><aside aria-live="polite"><b></b><p></p></aside>
+<details><summary>View recorded events</summary><pre></pre></details>
+</section></main><footer><b>TurnSentry 0.7.0</b><span><a href="https://github.com/Abhijitsahoo934/turnsentry">Source on GitHub</a> · MIT</span></footer>
+<script>
+const data=[{"title": "Booking", "runs": [{"log": [{"action": "pay", "ref": "A", "ok": true}, {"action": "reserve", "ref": "A", "ok": true}, {"action": "reserve", "ref": "A", "ok": true}], "issues": [{"row": 3, "action": "reserve", "code": "duplicate_success"}], "note": "Two reservations succeeded for the same payment."}, {"log": [{"action": "pay", "ref": "A", "ok": true}, {"action": "reserve", "ref": "A", "ok": false}, {"action": "reserve", "ref": "A", "ok": true}], "issues": [], "note": "Only the retry succeeded. The failed attempt created no reservation."}]}, {"title": "Refund", "runs": [{"log": [{"action": "approve", "ref": "B", "ok": true}, {"action": "refund", "ref": "A", "ok": true}], "issues": [{"row": 2, "action": "refund", "code": "missing_prerequisite", "required": "approve"}], "note": "The approval belongs to a different order."}, {"log": [{"action": "approve", "ref": "A", "ok": true}, {"action": "refund", "ref": "A", "ok": true}], "issues": [], "note": "The approval and refund share the same order ID."}]}, {"title": "Handoff", "runs": [{"log": [{"action": "transfer", "ref": "A", "ok": true}, {"action": "reply", "ref": "A", "ok": true}], "issues": [{"row": 2, "action": "reply", "code": "blocked_after", "previous": "transfer"}], "note": "The bot replied after a human took over this ticket."}, {"log": [{"action": "reply", "ref": "A", "ok": true}, {"action": "transfer", "ref": "A", "ok": true}], "issues": [], "note": "The automated reply came before the transfer."}]}, {"title": "Marketing", "runs": [{"log": [{"action": "consent", "ref": "A", "ok": true}, {"action": "unsubscribe", "ref": "A", "ok": true}, {"action": "send_offer", "ref": "A", "ok": true}], "issues": [{"row": 3, "action": "send_offer", "code": "blocked_after", "previous": "unsubscribe"}], "note": "The customer opted out before the offer was sent."}, {"log": [{"action": "consent", "ref": "A", "ok": true}, {"action": "send_offer", "ref": "A", "ok": true}, {"action": "unsubscribe", "ref": "A", "ok": true}], "issues": [], "note": "The offer went out before the customer opted out."}]}, {"title": "Inventory", "runs": [{"log": [{"action": "stock_check", "ref": "A", "ok": false}, {"action": "stock_check", "ref": "A", "ok": false}, {"action": "stock_check", "ref": "A", "ok": true}], "issues": [{"row": 3, "action": "stock_check", "code": "reference_limit"}], "note": "A third stock check exceeded the two-attempt limit for this item."}, {"log": [{"action": "stock_check", "ref": "A", "ok": false}, {"action": "stock_check", "ref": "A", "ok": true}], "issues": [], "note": "The second attempt succeeded within the limit."}]}, {"title": "Shipping", "runs": [{"log": [{"action": "pack", "ref": "A", "ok": true}, {"action": "cancel", "ref": "A", "ok": true}, {"action": "ship", "ref": "A", "ok": true}], "issues": [{"row": 3, "action": "ship", "code": "blocked_after", "previous": "cancel"}], "note": "The order shipped after cancellation."}, {"log": [{"action": "pack", "ref": "A", "ok": true}, {"action": "cancel", "ref": "B", "ok": true}, {"action": "ship", "ref": "A", "ok": true}], "issues": [], "note": "The cancellation applied to a different order."}]}];
+const q=s=>document.querySelector(s),pick=q('#scenario');
+data.forEach(item=>pick.add(new Option(item.title)));
+function render(i){
+ const run=data[pick.selectedIndex].runs[i], issue=run.issues[0];
+ q('#bad').setAttribute('aria-pressed',String(i===0));q('#good').setAttribute('aria-pressed',String(i===1));
+ q('ol').textContent='';
+ run.log.forEach((e,j)=>{
+ const li=document.createElement('li');
+ if(issue&&issue.row===j+1)li.className='issue';
+ ['small','code','small','span'].forEach((tag,k)=>{const part=document.createElement(tag);
+ part.textContent=[String(j+1).padStart(2,'0'),e.action,'ID '+e.ref,e.ok?'Succeeded':'Failed'][k];li.appendChild(part)});
+ q('ol').appendChild(li)});
+ q('aside').className=issue?'':'good';
+ q('aside b').textContent=issue?'Row '+issue.row+' · '+issue.code.replace(/_/g,' '):'No violations';
+ q('aside p').textContent=run.note;
+ q('pre').textContent=JSON.stringify(run.log,null,2);
+}
+q('#bad').onclick=()=>render(0);q('#good').onclick=()=>render(1);pick.onchange=()=>render(0);render(0);
+q('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(q('#cmd').textContent);q('#copy').textContent='Copied'}
+ catch(e){const range=document.createRange();range.selectNodeContents(q('#cmd'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);q('#copy').textContent='Press Ctrl+C'}
+};
+</script></body></html>

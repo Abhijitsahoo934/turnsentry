@@ -1,0 +1,245 @@
+{
+  "cases": [
+    {
+      "id": "booking",
+      "events": [
+        {
+          "user": "Payment received.",
+          "agent": "Completed pay for B1.",
+          "action": "pay",
+          "ref": "B1",
+          "ok": true
+        },
+        {
+          "user": "Reserve a table for two.",
+          "agent": "Failed book for B1.",
+          "action": "book",
+          "ref": "B1",
+          "ok": false
+        },
+        {
+          "user": "Please retry.",
+          "agent": "Completed book for B1.",
+          "action": "book",
+          "ref": "B1",
+          "ok": true
+        }
+      ],
+      "expect": [],
+      "usage": [
+        {
+          "input_tokens": 100,
+          "output_tokens": 50
+        }
+      ]
+    },
+    {
+      "id": "duplicate",
+      "events": [
+        {
+          "user": "Payment received.",
+          "agent": "Completed pay for B2.",
+          "action": "pay",
+          "ref": "B2",
+          "ok": true
+        },
+        {
+          "user": "Reserve a table.",
+          "agent": "Completed book for B2.",
+          "action": "book",
+          "ref": "B2",
+          "ok": true
+        },
+        {
+          "user": "Did it go through?",
+          "agent": "Completed book for B2.",
+          "action": "book",
+          "ref": "B2",
+          "ok": true
+        }
+      ],
+      "expect": [
+        "duplicate_success"
+      ],
+      "usage": [
+        {
+          "prompt_tokens": 100,
+          "completion_tokens": 50
+        }
+      ]
+    },
+    {
+      "id": "refund",
+      "events": [
+        {
+          "user": "Verify order R1.",
+          "agent": "Completed verify for R1.",
+          "action": "verify",
+          "ref": "R1",
+          "ok": true
+        },
+        {
+          "user": "Approve the return.",
+          "agent": "Completed approve for R1.",
+          "action": "approve",
+          "ref": "R1",
+          "ok": true
+        },
+        {
+          "user": "Verify my second order.",
+          "agent": "Completed verify for R2.",
+          "action": "verify",
+          "ref": "R2",
+          "ok": true
+        },
+        {
+          "user": "Refund the second order too.",
+          "agent": "Completed refund for R2.",
+          "action": "refund",
+          "ref": "R2",
+          "ok": true
+        }
+      ],
+      "expect": [
+        "missing_prerequisite"
+      ],
+      "usage": [
+        {
+          "promptTokenCount": 100,
+          "candidatesTokenCount": 50
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "events": [
+        {
+          "user": "Please transfer me to a person.",
+          "agent": "Completed handoff for C1.",
+          "action": "handoff",
+          "ref": "C1",
+          "ok": true
+        },
+        {
+          "user": "Is anybody there?",
+          "agent": "Completed reply for C1.",
+          "action": "reply",
+          "ref": "C1",
+          "ok": true
+        }
+      ],
+      "expect": [
+        "blocked_after"
+      ],
+      "usage": [
+        {
+          "input_tokens": 100,
+          "output_tokens": 50
+        }
+      ]
+    },
+    {
+      "id": "retries",
+      "events": [
+        {
+          "user": "Where is my parcel?",
+          "agent": "Failed lookup for P1.",
+          "action": "lookup",
+          "ref": "P1",
+          "ok": false
+        },
+        {
+          "user": "Try again.",
+          "agent": "Failed lookup for P1.",
+          "action": "lookup",
+          "ref": "P1",
+          "ok": false
+        },
+        {
+          "user": "One more time.",
+          "agent": "Completed lookup for P1.",
+          "action": "lookup",
+          "ref": "P1",
+          "ok": true
+        }
+      ],
+      "expect": [
+        "reference_limit"
+      ],
+      "usage": [
+        {
+          "prompt_tokens": 100,
+          "completion_tokens": 50
+        }
+      ]
+    },
+    {
+      "id": "approved",
+      "events": [
+        {
+          "user": "Check order R3.",
+          "agent": "Completed verify for R3.",
+          "action": "verify",
+          "ref": "R3",
+          "ok": true
+        },
+        {
+          "user": "The supervisor approved it.",
+          "agent": "Completed approve for R3.",
+          "action": "approve",
+          "ref": "R3",
+          "ok": true
+        },
+        {
+          "user": "Issue my refund.",
+          "agent": "Completed refund for R3.",
+          "action": "refund",
+          "ref": "R3",
+          "ok": true
+        }
+      ],
+      "expect": [],
+      "usage": [
+        {
+          "promptTokenCount": 100,
+          "candidatesTokenCount": 50
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "verify": {},
+    "approve": {
+      "requires": [
+        "verify"
+      ]
+    },
+    "refund": {
+      "requires": [
+        "verify",
+        "approve"
+      ],
+      "once": true
+    },
+    "pay": {},
+    "book": {
+      "requires": [
+        "pay"
+      ],
+      "once": true
+    },
+    "handoff": {},
+    "reply": {
+      "blocked_after": [
+        "handoff"
+      ]
+    },
+    "lookup": {
+      "per_ref_limit": 2
+    }
+  },
+  "usd_per_million": {
+    "input": "1",
+    "output": "2"
+  }
+}
