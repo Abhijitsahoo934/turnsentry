@@ -48,6 +48,20 @@ Expect 11 matches and one failure. Inspect booking-control in changed.html. Use 
 
 For the remaining examples, clone this repository or [download the tested source](https://github.com/Abhijitsahoo934/turnsentry/archive/9a8d629529f5658f0140d3221127872e02a87c99.zip) and extract it. Run the commands from the repository root. The GitHub source archive does not include a wheelhouse.
 
+## Audit a booking retry with SQLite
+
+From the repository root, run these commands individually. The example creates a temporary in-memory database with three synthetic events. No credentials or live bookings are involved.
+
+```sh
+python -m examples.booking_audit
+python -m examples.booking_audit --duplicate
+python -m unittest test_booking_audit
+```
+
+The first run prints PASS and exits 0. The second changes only the first reservation result. Now both attempts succeeded, so it prints `FAIL duplicate_success at row 3` and intentionally exits 1. The final command runs six tests.
+
+[Read the adapter](examples/booking_audit.py) and [the tests](test_booking_audit.py). To adapt it, query one complete execution in sequence order. Give retries the same opaque booking reference. Map only confirmed outcomes and investigate unknown results before evaluation. The example rejects empty input and unsupported statuses. It trusts the audit log and cannot distinguish a duplicated log entry from a duplicated transaction.
+
 ## Catch a duplicate on the wrong action
 
 Run both commands from the extracted source directory. Use a new database. The second deliberately exits 1 and writes a comparison report.
