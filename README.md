@@ -6,6 +6,10 @@ Find duplicate reservations, missing approvals and automated messages sent after
 
 ## First run
 
+[Try the live demo](https://abhijitsahoo934.github.io/turnsentry/) · [Report an issue](https://github.com/Abhijitsahoo934/turnsentry/issues)
+
+Run `python -m turnsentry --version` to identify a 0.7.1 or newer installation. See [publishing](docs/PUBLISH.md) for the release process.
+
 Download and extract the [v0.7.0 source](https://github.com/Abhijitsahoo934/turnsentry/archive/refs/tags/v0.7.0.zip) or clone the repository. The GitHub source archive omits wheelhouse. You can run the source directly.
 
 Open [the interactive walkthrough](site/index.html) locally in a browser after extracting the ZIP. On GitHub, download the HTML before opening it. Select a workflow and compare a policy violation with a valid control. This preview uses precomputed results from the Python evaluator.
@@ -144,7 +148,7 @@ Without --db nothing is persisted. SQLite stores timestamps, opaque case IDs, po
 
 The packaged offline ZIP includes a wheel for offline installation in a Python 3.10+ environment:
 
-    python -m pip install --no-index wheelhouse/turnsentry-0.7.0-py3-none-any.whl
+    python -m pip install --no-index wheelhouse/turnsentry-0.7.1-py3-none-any.whl
     agentflow-eval batch examples/baseline.json
 
 The source-only CLI works without installation.

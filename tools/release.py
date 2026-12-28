@@ -11,7 +11,7 @@ import zipfile
 
 from tools.build_site import build
 
-VERSION = "0.7.0"
+VERSION = "0.7.1"
 STEM = "turnsentry-" + VERSION
 MODULES = {name+".py" for name in
            "agentflow_eval turnsentry afe_batch afe_dashboard afe_demo afe_report afe_usage afe_pilot".split()}
