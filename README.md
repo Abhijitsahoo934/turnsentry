@@ -1,26 +1,34 @@
 # TurnSentry
 
-**Offline regression tests for AI agents that perform business actions.**
+[![PyPI version](https://img.shields.io/pypi/v/turnsentry.svg)](https://pypi.org/project/turnsentry/) [![Python versions](https://img.shields.io/pypi/pyversions/turnsentry.svg)](https://pypi.org/project/turnsentry/) [![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Find duplicate reservations, missing approvals and automated messages sent after a human takes over. TurnSentry checks ordered event logs against explicit rules. No API key, hosted account or runtime dependency is required.
+**Test AI agent actions offline.** Did the agent book twice, issue a refund before approval, or reply after a human took over? TurnSentry checks recorded actions against your rules. It never calls the live service. No API key or runtime dependencies are required.
+
+[Try the interactive demo](https://abhijitsahoo934.github.io/turnsentry/) · [PyPI](https://pypi.org/project/turnsentry/) · [Report an issue](https://github.com/Abhijitsahoo934/turnsentry/issues)
 
 ## First run
 
-[Try the live demo](https://abhijitsahoo934.github.io/turnsentry/) · [Report an issue](https://github.com/Abhijitsahoo934/turnsentry/issues)
-
-Run `python -m turnsentry --version` to identify a 0.7.1 or newer installation. See [publishing](docs/PUBLISH.md) for the release process.
-
-Download and extract the [v0.7.0 source](https://github.com/Abhijitsahoo934/turnsentry/archive/refs/tags/v0.7.0.zip) or clone the repository. The GitHub source archive omits wheelhouse. You can run the source directly.
-
-Open [the interactive walkthrough](site/index.html) locally in a browser after extracting the ZIP. On GitHub, download the HTML before opening it. Select a workflow and compare a policy violation with a valid control. This preview uses precomputed results from the Python evaluator.
-
-In the extracted folder, run the following with Python 3.10 or later.
+Use Python 3.10 or later in a fresh virtual environment. Run these commands in a writable folder.
 
 ```sh
+python -m pip install turnsentry==0.7.1
+python -m turnsentry --version
 python -m turnsentry pilot trial
 ```
 
-Open **trial/results.html**. Expect 12 matches across booking, refunds, handoffs, marketing consent, inventory and shipping. Six traces contain intentional violations. The other six should have no findings. Each test passes when the observed codes match its expectation. No token data is recorded, so estimated cost is unknown.
+Open **trial/results.html**. Expect 12 matches and a final **PASS**. Six cases deliberately violate a rule. The other six are valid controls. A match means the evaluator found exactly the expected violations. The pilot has no token data, so `Estimated USD unknown` is normal. Choose a new folder name for each run.
+
+## Test one rule in Python
+
+```python
+from turnsentry import evaluate
+
+rules = {"reserve": {"once": True}}
+event = {"action": "reserve", "ref": "demo-1", "ok": True}
+print(evaluate([event, event], rules))
+```
+
+The second successful reservation triggers `duplicate_success` on row 2. A failed attempt followed by a single success is a valid retry.
 
 ## Try a regression
 
@@ -31,6 +39,14 @@ python -m turnsentry batch trial/pilot.json --dashboard changed.html
 ```
 
 Expect 11 matches and one failure. Inspect booking-control in changed.html. Use fresh filenames and a new pilot folder on repeat runs. TurnSentry never calls your actual booking service.
+
+## Share a pilot result
+
+[Open an issue](https://github.com/Abhijitsahoo934/turnsentry/issues/new/choose) with your Python version, operating system, expected result and actual result. If a rule missed a problem or flagged a valid retry, include a small synthetic example. Leave out customer data, credentials and raw production logs.
+
+## Source examples
+
+For the remaining examples, clone this repository or [download the tested source](https://github.com/Abhijitsahoo934/turnsentry/archive/9a8d629529f5658f0140d3221127872e02a87c99.zip) and extract it. Run the commands from the repository root. The GitHub source archive does not include a wheelhouse.
 
 ## Catch a duplicate on the wrong action
 
@@ -49,9 +65,9 @@ Rows are one-based. Each object must contain exactly row, action and code. For m
 
 ## Project status
 
-See [the launch runbook](docs/LAUNCH.md) for local verification. Run `python -m tools.release verify wheelhouse` from the release ZIP.
+See [the launch runbook](docs/LAUNCH.md) for local verification. See [publishing](docs/PUBLISH.md) for the release process.
 
-TurnSentry 0.7.0 is licensed under the [MIT License](LICENSE). See the [contribution guide](CONTRIBUTING.md), [pilot guide](docs/PILOT.md) and [release checklist](RELEASE.md).
+TurnSentry is licensed under the [MIT License](LICENSE). See the [contribution guide](CONTRIBUTING.md), [pilot guide](docs/PILOT.md) and [release checklist](RELEASE.md).
 
 ## Baseline comparison
 
@@ -146,9 +162,6 @@ Add --json to either command for machine output. Exit 0 means expectations and o
 
 Without --db nothing is persisted. SQLite stores timestamps, opaque case IDs, policy fingerprints, expected and observed findings (including action names and row numbers for exact checks), counters, cost estimates and gate outcomes, excluding dialogue and raw events. Use a trusted local file. History lists the latest 50 runs. The demo HTML is the separate single-run replay. See reports/comparison.json for a batch comparison.
 
-The packaged offline ZIP includes a wheel for offline installation in a Python 3.10+ environment:
+To install offline, download the wheel from [PyPI](https://pypi.org/project/turnsentry/0.7.1/#files) and run this command in the download folder.
 
-    python -m pip install --no-index wheelhouse/turnsentry-0.7.1-py3-none-any.whl
-    agentflow-eval batch examples/baseline.json
-
-The source-only CLI works without installation.
+    python -m pip install --no-index turnsentry-0.7.1-py3-none-any.whl
