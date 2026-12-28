@@ -7,3 +7,4 @@ include site/index.html site/template.html tools/build_site.py tools/release.py
 include reports/demo.html reports/dashboard.html reports/baseline.json reports/comparison.json
 include examples/strict.json examples/drift.json test_strict.py
 include PACKAGE.md docs/PUBLISH.md test_package.py
+include examples/booking_audit.py test_booking_audit.py
