@@ -6,6 +6,12 @@
 
 [Try the interactive demo](https://abhijitsahoo934.github.io/turnsentry/) · [PyPI](https://pypi.org/project/turnsentry/) · [Report an issue](https://github.com/Abhijitsahoo934/turnsentry/issues)
 
+## Try a refund audit in your browser
+
+[Open in Colab](https://colab.research.google.com/github/Abhijitsahoo934/turnsentry/blob/main/examples/refunds.ipynb) · [Read the notebook on GitHub](examples/refunds.ipynb)
+
+What happens if a retry gets a new reference? Compare a safe retry, a duplicate refund and an approval on the wrong request. Then change the reference mapping to see how a duplicate can slip through. The first cell installs TurnSentry 0.7.1 from PyPI. Use invented data only in a hosted notebook.
+
 ## First run
 
 Use Python 3.10 or later in a fresh virtual environment. Run these commands in a writable folder.
