@@ -51,7 +51,7 @@ def dashboard(run):
     state = "Passed" if run["passed"] else "Failed"
     title = f"Run #{run['run_id']}" if "run_id" in run else "Current run"
     return HEAD + f"""
-    <header><b><em>TS</em> TurnSentry</b><span>Batch review · 0.7.0</span></header>
+    <header><b><em>TS</em> TurnSentry</b><span>Batch review · 0.7.1</span></header>
     <main><div class="meta">{title} &nbsp; {base}</div>
     <h1>Release checks <span class="{state}">{state}</span></h1>
     <p>{names(run['gates']).capitalize() if run['gates'] else 'All configured checks passed.'}</p>

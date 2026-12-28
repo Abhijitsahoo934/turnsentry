@@ -83,6 +83,7 @@ def main(argv=None):
     from afe_demo import CASES, RULES, simulate
     from afe_report import describe, render
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version="TurnSentry 0.7.1")
     commands = parser.add_subparsers(dest="command", required=True)
     afe_batch.configure(commands)
     pilot = commands.add_parser("pilot", help="Create a new folder with 12 offline tests and a dashboard")

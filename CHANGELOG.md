@@ -1,3 +1,7 @@
+# TurnSentry 0.7.1 • distribution preview
+
+Adds a package-specific description, a version command, a wheel smoke test and a manually gated trusted publishing workflow.
+
 # TurnSentry 0.7.0 • exact findings
 
 Batch cases can now verify the action, row, code and related prerequisite or blocking action. String expectations keep their existing behavior. New fixtures demonstrate a wrong-action regression. Dashboard and history reflect structured findings.
